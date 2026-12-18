@@ -1,14 +1,87 @@
-pub fn add(left: u64, right: u64) -> u64 {
-    left + right
+use monostate::MustBe;
+use serde::{Deserialize, Serialize};
+
+#[cfg(feature = "strum")]
+use strum::IntoEnumIterator;
+#[cfg(feature = "strum")]
+use strum_macros::EnumIter;
+
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "strum", derive(EnumIter))]
+pub enum FinCommand {
+    EraseFinFlashes,
+    ArmFins,
+    DisarmFins,
+    FinStatus,
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "strum", derive(EnumIter))]
+pub enum CamCommand {
+    StartLiveVideoCam,
+    StopLiveVideoCam,
+    StartLiveVideoTx,
+    StopLiveVideoTx,
+}
 
-    #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
-    }
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+pub enum FinState {
+    Idle,
+    Erased,
+    Running(u32),
+}
+
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+pub enum CommandResponse {
+    Ok,
+    Err,
+    FinStatus {
+        adc_error_cnt: u32,
+        flash_error_cnt: u32,
+        state: FinState,
+    },
+}
+
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+pub enum RemoteCommand {
+    FinCommand(FinCommand, [bool; 4]),
+    CamCommand(CamCommand),
+    CamResponse(CommandResponse),
+    FinResponse([CommandResponse; 4]),
+}
+
+#[derive(Copy, Clone, PartialEq, Eq)]
+pub struct Entity {
+    name: [u8; 3],
+    addr: [u8; 6],
+}
+
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+pub enum MessageType {
+    Rollcall,
+    Join([u8; 3]),
+    Command(RemoteCommand),
+    Forward {
+        inner: RemoteCommand,
+        from: [u8; 6],
+        to: [u8; 6],
+    },
+}
+
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+pub struct Message {
+    header: MustBe!("HELIOS_ESP_NOW"),
+    seq: u32,
+    ack: u32,
+    ty: MessageType,
+}
+
+pub enum FrontendCommand {
+    Send(MessageType, [u8; 6]),
+    Broadcast(MessageType),
+}
+
+pub enum FrontendResponse {
+    Resp(MessageType, [u8; 6]),
+    Timeout,
 }

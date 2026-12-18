@@ -4,3 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+monostate = "1.0.3"
+postcard = { version = "1.2.0", default-features = false }
+serde = { version = "1.0.230", default-features = false, features = ["derive"] }
+strum = { version = "0.28.0", optional = true }
