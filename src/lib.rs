@@ -1,5 +1,4 @@
 #![no_std]
-use monostate::MustBe;
 use serde::{Deserialize, Serialize};
 
 pub const HEADER: [u8; 14] = *b"HELIOS_ESP_NOW";
@@ -7,10 +6,10 @@ pub const HEADER: [u8; 14] = *b"HELIOS_ESP_NOW";
 #[cfg(feature = "strum")]
 use strum::IntoEnumIterator;
 #[cfg(feature = "strum")]
-use strum_macros::EnumIter;
+use strum_macros::{Display, EnumIter};
 
 #[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
-#[cfg_attr(feature = "strum", derive(EnumIter))]
+#[cfg_attr(feature = "strum", derive(EnumIter, Display))]
 pub enum FinCommand {
     EraseFinFlashes,
     ArmFins,
@@ -19,7 +18,7 @@ pub enum FinCommand {
 }
 
 #[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
-#[cfg_attr(feature = "strum", derive(EnumIter))]
+#[cfg_attr(feature = "strum", derive(EnumIter, Display))]
 pub enum CamCommand {
     StartLiveVideoCam,
     StopLiveVideoCam,
@@ -50,7 +49,7 @@ pub enum RemoteCommand {
     FinCommand(FinCommand, [bool; 4]),
     CamCommand(CamCommand),
     CamResponse(CommandResponse),
-    FinResponse([CommandResponse; 4]),
+    FinResponse([Option<CommandResponse>; 4]),
 }
 
 #[derive(Copy, Clone, PartialEq, Eq)]
