@@ -2,6 +2,8 @@
 use monostate::MustBe;
 use serde::{Deserialize, Serialize};
 
+pub const HEADER: [u8; 14] = *b"HELIOS_ESP_NOW";
+
 #[cfg(feature = "strum")]
 use strum::IntoEnumIterator;
 #[cfg(feature = "strum")]
@@ -71,10 +73,21 @@ pub enum MessageType {
 
 #[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
 pub struct Message {
-    pub header: MustBe!("HELIOS_ESP_NOW"),
-    pub seq: u32,
-    pub ack: u32,
-    pub ty: MessageType,
+    header: [u8; 14],
+    seq: u32,
+    ack: u32,
+    ty: MessageType,
+}
+
+impl Message {
+    pub fn new(seq: u32, ack: u32, ty: MessageType) -> Self {
+        Self {
+            header: HEADER,
+            seq,
+            ack,
+            ty,
+        }
+    }
 }
 
 #[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
