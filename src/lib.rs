@@ -1,4 +1,4 @@
-use core::derive;
+#![no_std]
 use monostate::MustBe;
 use serde::{Deserialize, Serialize};
 
