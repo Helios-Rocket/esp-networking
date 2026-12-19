@@ -77,11 +77,13 @@ pub struct Message {
     ty: MessageType,
 }
 
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
 pub enum FrontendCommand {
     Send(MessageType, [u8; 6]),
     Broadcast(MessageType),
 }
 
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
 pub enum FrontendResponse {
     Resp(MessageType, [u8; 6]),
     Timeout,
