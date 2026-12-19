@@ -53,8 +53,8 @@ pub enum RemoteCommand {
 
 #[derive(Copy, Clone, PartialEq, Eq)]
 pub struct Entity {
-    name: [u8; 3],
-    addr: [u8; 6],
+    pub name: [u8; 3],
+    pub addr: [u8; 6],
 }
 
 #[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
@@ -71,10 +71,10 @@ pub enum MessageType {
 
 #[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
 pub struct Message {
-    header: MustBe!("HELIOS_ESP_NOW"),
-    seq: u32,
-    ack: u32,
-    ty: MessageType,
+    pub header: MustBe!("HELIOS_ESP_NOW"),
+    pub seq: u32,
+    pub ack: u32,
+    pub ty: MessageType,
 }
 
 #[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
