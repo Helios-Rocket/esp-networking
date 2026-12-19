@@ -74,9 +74,9 @@ pub enum MessageType {
 #[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
 pub struct Message {
     header: [u8; 14],
-    seq: u32,
-    ack: u32,
-    ty: MessageType,
+    pub seq: u32,
+    pub ack: u32,
+    pub ty: MessageType,
 }
 
 impl Message {
