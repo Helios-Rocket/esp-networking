@@ -7,7 +7,7 @@ use strum::IntoEnumIterator;
 #[cfg(feature = "strum")]
 use strum_macros::EnumIter;
 
-#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
 #[cfg_attr(feature = "strum", derive(EnumIter))]
 pub enum FinCommand {
     EraseFinFlashes,
@@ -16,7 +16,7 @@ pub enum FinCommand {
     FinStatus,
 }
 
-#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
 #[cfg_attr(feature = "strum", derive(EnumIter))]
 pub enum CamCommand {
     StartLiveVideoCam,
@@ -25,14 +25,14 @@ pub enum CamCommand {
     StopLiveVideoTx,
 }
 
-#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
 pub enum FinState {
     Idle,
     Erased,
     Running(u32),
 }
 
-#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
 pub enum CommandResponse {
     Ok,
     Err,
@@ -43,7 +43,7 @@ pub enum CommandResponse {
     },
 }
 
-#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
 pub enum RemoteCommand {
     FinCommand(FinCommand, [bool; 4]),
     CamCommand(CamCommand),
@@ -57,7 +57,7 @@ pub struct Entity {
     pub addr: [u8; 6],
 }
 
-#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
 pub enum MessageType {
     Rollcall,
     Join([u8; 3]),
@@ -69,7 +69,7 @@ pub enum MessageType {
     },
 }
 
-#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
 pub struct Message {
     pub header: MustBe!("HELIOS_ESP_NOW"),
     pub seq: u32,
@@ -77,7 +77,7 @@ pub struct Message {
     pub ty: MessageType,
 }
 
-#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq)]
+#[derive(Serialize, Deserialize, Copy, Clone, PartialEq, Eq, Debug)]
 pub enum FrontendCommand {
     Send(MessageType, [u8; 6]),
     Broadcast(MessageType),
